@@ -1,0 +1,684 @@
+/*
+ * checkl design system — the ONE place for colors, fonts, radii, shadows and
+ * shared UI primitives. Components use Tailwind utilities built from these
+ * tokens (bg-mint, border-ink, shadow-brutal, rounded-soft, ...) plus the
+ * primitive classes below (.btn, .card, .icon-btn, ...). Components must not
+ * hard-code colors or carry their own <style> blocks.
+ *
+ * Style: soft neo-brutalism — thick ink borders, hard offset shadows,
+ * rounded corners, pastel fills. The printed/PDF output is plain (see print rules).
+ */
+@import "tailwindcss";
+
+@theme {
+  /* Only our palette exists: default Tailwind colors are switched off so
+     every color in the app comes from this list. */
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  --color-cream: #fff6e9; /* page background */
+  --color-surface: #ffffff; /* cards, inputs */
+  --color-surface-2: #fffaf2; /* hover / focus fill */
+  --color-ink: #1b1b1f; /* text, borders, shadows */
+  --color-ink-soft: #4a4a55; /* secondary text */
+  --color-muted: #7a7680; /* hints, done items */
+
+  --color-lemon: #ffd966;
+  --color-mint: #a8e6cf;
+  --color-blush: #ffb5c2;
+  --color-lilac: #c9b8ff;
+  --color-azure: #a0d8ff;
+  --color-coral: #ff8a8a; /* destructive */
+
+  --color-error-wash: #ffe3e3;
+  --color-warn-wash: #fff4cc;
+  --color-lemon-wash: #fff7d6;
+
+  --color-print-muted: #555555;
+  --color-print-fill: #eeeeee; /* table header row and section bands on paper */
+  --color-print-line: #9a9a9a; /* inner table lines on paper */
+
+  --font-sans:
+    "Space Grotesk Variable", "Space Grotesk", system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
+
+  --radius-soft-sm: 8px;
+  --radius-soft: 12px;
+
+  /* Fluid layout sizes: scale with the screen, from phones to large monitors */
+  --spacing-gutter: clamp(12px, 2.6vw, 64px); /* page side padding: px-gutter */
+  --container-read: clamp(720px, 58vw, 1120px); /* reading column: max-w-read */
+  --container-sheet: clamp(
+    300px,
+    34vw,
+    760px
+  ); /* side-by-side paper sheet: w-sheet */
+
+  --shadow-brutal-sm: 2px 2px 0 0 var(--color-ink);
+  --shadow-brutal: 4px 4px 0 0 var(--color-ink);
+  --shadow-brutal-lg: 6px 6px 0 0 var(--color-ink);
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  :root {
+    color-scheme: light;
+    /* Text scales a little on big monitors (16px at ~1280px, 18px max), 15px min on phones. */
+    font-size: clamp(15px, 0.2vw + 13.5px, 18px);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Plain native scrolling: no rubber-band / bounce at the page edges. */
+  html,
+  body {
+    overscroll-behavior: none;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--color-cream);
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--color-ink) 8%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.45;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-lilac);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* ---------- Primitives ---------- */
+@layer components {
+  .card {
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-ink);
+    border-radius: var(--radius-soft);
+    box-shadow: var(--shadow-brutal);
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 0 14px;
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-ink);
+    border-radius: var(--radius-soft-sm);
+    box-shadow: var(--shadow-brutal-sm);
+    font-weight: 600;
+    font-size: 0.92rem;
+    white-space: nowrap;
+    transition:
+      transform 80ms ease,
+      box-shadow 80ms ease,
+      background-color 120ms ease;
+  }
+  .btn:hover:not(:disabled) {
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 0 var(--color-ink);
+  }
+  .btn:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 0 0 0 0 var(--color-ink);
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .btn-sm {
+    min-height: 32px;
+    padding: 0 10px;
+    font-size: 0.85rem;
+  }
+  .btn-lemon {
+    background-color: var(--color-lemon);
+  }
+  .btn-mint {
+    background-color: var(--color-mint);
+  }
+  .btn-blush {
+    background-color: var(--color-blush);
+  }
+  .btn-lilac {
+    background-color: var(--color-lilac);
+  }
+  .btn-azure {
+    background-color: var(--color-azure);
+  }
+  .btn-coral {
+    background-color: var(--color-coral);
+  }
+  .btn-ghost {
+    background-color: transparent;
+    border-color: transparent;
+    box-shadow: none;
+  }
+  .btn-ghost:hover:not(:disabled) {
+    background-color: var(--color-surface);
+    border-color: var(--color-ink);
+    box-shadow: var(--shadow-brutal-sm);
+  }
+
+  /* Small square icon button used in toolbars */
+  .icon-btn {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    background-color: var(--color-surface);
+    border: 1.5px solid var(--color-ink);
+    border-radius: 7px;
+    color: var(--color-ink);
+    transition:
+      transform 80ms ease,
+      background-color 120ms ease;
+  }
+  .icon-btn:hover:not(:disabled) {
+    background-color: var(--color-lemon);
+    transform: translate(-1px, -1px);
+  }
+  .icon-btn:active:not(:disabled) {
+    transform: translate(1px, 1px);
+  }
+  .icon-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+  .icon-btn-danger:hover:not(:disabled) {
+    background-color: var(--color-coral);
+  }
+
+  /* Boxed form fields */
+  .field {
+    width: 100%;
+    padding: 10px 12px;
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-ink);
+    border-radius: var(--radius-soft-sm);
+    outline: none;
+  }
+  .field:focus {
+    box-shadow: var(--shadow-brutal-sm);
+    background-color: var(--color-surface-2);
+  }
+  textarea.field {
+    resize: vertical;
+    min-height: 120px;
+  }
+
+  /* Borderless inline-edit inputs (titles, item text) */
+  .inline-edit {
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    border-radius: 6px;
+  }
+  .inline-edit:focus {
+    background-color: var(--color-surface-2);
+  }
+
+  .label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  .hint {
+    color: var(--color-muted);
+    font-size: 0.85rem;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 9px;
+    background-color: var(--color-surface);
+    border: 1.5px solid var(--color-ink);
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .badge {
+    flex: none;
+    padding: 3px 10px;
+    border: 2px solid var(--color-ink);
+    border-radius: var(--radius-soft-sm);
+    box-shadow: var(--shadow-brutal-sm);
+    font-weight: 700;
+    font-size: 0.82rem;
+  }
+
+  /* Custom checkbox: <label class="check"><input type="checkbox"><span class="check-box">svg</span></label> */
+  .check {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+  }
+  .check > input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .check-box {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-ink);
+    border-radius: 6px;
+    box-shadow: var(--shadow-brutal-sm);
+    color: transparent;
+    transition:
+      background-color 120ms ease,
+      transform 80ms ease,
+      box-shadow 80ms ease;
+  }
+  .check:hover .check-box {
+    background-color: var(--color-lemon-wash);
+  }
+  .check > input:checked + .check-box {
+    background-color: var(--color-mint);
+    color: var(--color-ink);
+  }
+  .check > input:active + .check-box {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+  }
+  .check > input:focus-visible + .check-box {
+    outline: 3px solid var(--color-lilac);
+    outline-offset: 2px;
+  }
+
+  /* Error / warning lists */
+  .issues {
+    margin: 0;
+    padding: 10px 12px 10px 28px;
+    list-style: disc;
+    border: 2px solid var(--color-ink);
+    border-radius: var(--radius-soft-sm);
+    font-size: 0.85rem;
+    max-height: 180px;
+    overflow: auto;
+  }
+  .issues-error {
+    background-color: var(--color-error-wash);
+  }
+  .issues-warn {
+    background-color: var(--color-warn-wash);
+  }
+
+  .progress-track {
+    height: 14px;
+    background-color: var(--color-surface-2);
+    border: 2px solid var(--color-ink);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background-color: var(--color-mint);
+    border-right: 2px solid var(--color-ink);
+    transition: width 200ms ease;
+  }
+
+  /* Segmented toggle: <div class="segmented"><button aria-pressed="true">…</button>…</div> */
+  .segmented {
+    display: inline-flex;
+    padding: 3px;
+    gap: 3px;
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-ink);
+    border-radius: var(--radius-soft-sm);
+    box-shadow: var(--shadow-brutal-sm);
+  }
+  .segmented > button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 30px;
+    padding: 0 10px;
+    border: 1.5px solid transparent;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .segmented > button:hover {
+    background-color: var(--color-surface-2);
+  }
+  .segmented > button[aria-pressed="true"] {
+    background-color: var(--color-lemon);
+    border-color: var(--color-ink);
+  }
+
+  /* Dropdown panel (popover under a trigger button) */
+  .popover {
+    position: absolute;
+    top: calc(100% + 8px);
+    z-index: 40;
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-ink);
+    border-radius: var(--radius-soft);
+    box-shadow: var(--shadow-brutal-lg);
+  }
+
+  /* Row inside a dropdown menu (MoreMenu) */
+  .menu-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 40px;
+    padding: 0 10px;
+    border: 2px solid transparent;
+    border-radius: var(--radius-soft-sm);
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-align: left;
+  }
+  .menu-item:hover:not(:disabled) {
+    background-color: var(--color-surface-2);
+    border-color: var(--color-ink);
+  }
+  .menu-item[aria-pressed="true"] {
+    background-color: var(--color-lemon);
+    border-color: var(--color-ink);
+  }
+  .menu-item:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  /* Floating dropdown (core/ui/FloatMenu.svelte, HTML popover in the top layer) */
+  .float-menu {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    max-height: min(70dvh, 520px);
+    overflow: auto;
+    padding: 8px;
+    color: var(--color-ink);
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-ink);
+    border-radius: var(--radius-soft);
+    box-shadow: var(--shadow-brutal-lg);
+  }
+  .float-menu:popover-open {
+    display: flex;
+  }
+
+  /* Table checklist grid (features/table-editor) */
+  .grid-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: var(--item-font, 16px);
+    line-height: var(--item-leading, 1.45);
+  }
+  .grid-table th,
+  .grid-table td {
+    border-bottom: 1.5px solid color-mix(in srgb, var(--color-ink) 22%, transparent);
+    border-right: 1.5px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
+    padding: calc(var(--item-pad, 6px) / 2 + 2px) 8px;
+    vertical-align: middle;
+    text-align: left;
+  }
+  .grid-table th:last-child,
+  .grid-table td:last-child {
+    border-right: none;
+  }
+  .grid-table thead th {
+    background-color: var(--color-surface-2);
+    border-bottom: 2px solid var(--color-ink);
+    font-size: 0.82rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .grid-table tbody tr:last-child > td {
+    border-bottom: none;
+  }
+  .grid-table .cell-input {
+    width: 100%;
+    min-width: 0;
+    padding: 2px 4px;
+    background: transparent;
+    border: 1.5px solid transparent;
+    border-radius: 6px;
+    outline: none;
+  }
+  .grid-table .cell-input:hover {
+    border-color: color-mix(in srgb, var(--color-ink) 25%, transparent);
+  }
+  .grid-table .cell-input:focus {
+    background-color: var(--color-surface-2);
+    border-color: var(--color-ink);
+  }
+  /* Choice buttons in a cell: [Yes][No][N/A] */
+  .choice-group {
+    display: inline-flex;
+    gap: 3px;
+    flex-wrap: wrap;
+  }
+  .choice-group > button {
+    min-height: 26px;
+    padding: 0 8px;
+    background-color: var(--color-surface);
+    border: 1.5px solid var(--color-ink);
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .choice-group > button:hover:not(:disabled) {
+    background-color: var(--color-lemon-wash);
+  }
+  .choice-group > button[aria-pressed="true"] {
+    background-color: var(--color-mint);
+  }
+  .choice-group.round > button {
+    border-radius: 999px;
+  }
+
+  .menu-label {
+    padding: 6px 10px 2px;
+    color: var(--color-muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* Paper sheet (Pages layout): a PDF-viewer style page with A4 proportions */
+  .sheet {
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-ink);
+    border-radius: 4px;
+    box-shadow: var(--shadow-brutal);
+    aspect-ratio: 1 / 1.4142;
+  }
+
+  /* Native <dialog> */
+  .dialog {
+    width: min(640px, calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 0;
+    color: var(--color-ink);
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-ink);
+    border-radius: var(--radius-soft);
+    box-shadow: var(--shadow-brutal-lg);
+  }
+  /* Range slider (Settings) */
+  .range {
+    width: 100%;
+    accent-color: var(--color-ink);
+    cursor: pointer;
+  }
+
+  .dialog-wide {
+    width: min(1180px, calc(100vw - 32px));
+  }
+  .dialog::backdrop {
+    background: color-mix(in srgb, var(--color-ink) 45%, transparent);
+  }
+}
+
+/* ---------- Display settings (Settings dialog) ----------
+   core/ui/settingsStyle.ts puts the choices on a container (<main>, the settings preview)
+   as data-check-side / data-check-shape and the CSS variables --item-font, --item-leading
+   and --item-pad. Item markup uses the hook classes .item-body, .item-row, .item-check,
+   .item-actions, .item-note.
+   These rules are deliberately NOT in a layer: unlayered CSS wins over Tailwind
+   utilities on the same elements (a layered version lost to `py-*` / `ml-*`). */
+.item-body {
+  font-size: var(--item-font, 16px);
+  line-height: var(--item-leading, 1.45);
+}
+.item-body .inline-edit {
+  line-height: inherit;
+}
+label.item-row,
+.view-heading {
+  padding-top: var(--item-pad, 6px);
+  padding-bottom: var(--item-pad, 6px);
+}
+.edit-row {
+  padding-top: calc(var(--item-pad, 6px) / 2);
+  padding-bottom: calc(var(--item-pad, 6px) / 2);
+}
+[data-check-side="right"] .item-row > .item-check {
+  order: 2;
+}
+[data-check-side="right"] .item-row > .item-actions {
+  order: 3;
+}
+[data-check-side="right"] .item-note {
+  margin-left: 4px;
+  width: calc(100% - 4px);
+}
+[data-check-shape="round"] .check-box {
+  border-radius: 999px;
+}
+
+@layer components {
+  /* Step number before a task ("2." or "1.2") */
+  .step-no {
+    flex: none;
+    min-width: 1.6em;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.82em;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Key cap in the shortcuts help */
+  .kbd {
+    display: inline-grid;
+    place-items: center;
+    min-width: 26px;
+    height: 24px;
+    padding: 0 6px;
+    background-color: var(--color-surface);
+    border: 1.5px solid var(--color-ink);
+    border-radius: 6px;
+    box-shadow: 0 2px 0 0 var(--color-ink);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  /* Keyboard selection in View mode (keyboardNav.svelte.ts) */
+  .kb-cursor {
+    background-color: var(--color-surface-2);
+    box-shadow: 0 0 0 3px var(--color-lilac);
+  }
+
+  .done-strike {
+    color: var(--color-muted);
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+  }
+  .done-dim {
+    opacity: 0.45;
+  }
+}
+
+/* ---------- Print: plain document, no neo-brutalism ---------- */
+@page {
+  margin: 16mm;
+}
+
+/* Table checklists set to landscape print on landscape pages (named page). */
+@page landscape {
+  size: landscape;
+}
+.print-landscape {
+  page: landscape;
+}
+
+/* Plain paper table (features/export/TablePaper.svelte). The <thead> repeats on every
+   printed page by itself. */
+.paper-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 0.8pt solid var(--color-black);
+}
+.paper-table th,
+.paper-table td {
+  border: 0.4pt solid var(--color-print-line);
+  padding: 2pt 4pt;
+  text-align: left;
+  vertical-align: top;
+}
+.paper-table thead th {
+  background-color: var(--color-print-fill);
+  border-bottom: 0.8pt solid var(--color-black);
+  font-weight: 700;
+}
+.paper-table tr {
+  break-inside: avoid;
+}
+.paper-table td.paper-section {
+  background-color: var(--color-print-fill);
+  font-weight: 700;
+}
+
+@media print {
+  body {
+    background: var(--color-white) !important;
+    color: var(--color-black);
+  }
+}

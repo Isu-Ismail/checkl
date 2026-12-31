@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "title": "Website design review",
+  "description": "A pre-launch design checklist: from the brief and visual basics to accessibility, responsiveness and handoff.",
+  "pages": [
+    {
+      "title": "Foundations",
+      "items": [
+        { "text": "Brief and goals", "type": "heading" },
+        {
+          "text": "Confirm the project goal",
+          "note": "One sentence everyone agrees on",
+          "children": [
+            { "text": "Write down the main user task" },
+            { "text": "List the success metrics", "note": "e.g. sign-ups, time on task, support tickets" }
+          ]
+        },
+        { "text": "Identify the target audience", "children": [{ "text": "Create 2-3 short personas" }, { "text": "Note devices and screen sizes they use" }] },
+        { "text": "Collect brand guidelines", "note": "Logo files, colors, fonts, tone of voice" },
+        { "text": "Review competitor sites", "note": "Note 3 things to copy and 3 to avoid" },
+        { "text": "Structure", "type": "heading" },
+        { "text": "Draw the sitemap", "children": [{ "text": "Mark the top-level pages" }, { "text": "Keep navigation to 7 items or fewer" }] },
+        { "text": "Sketch wireframes for key pages", "children": [{ "text": "Home page" }, { "text": "Product or service page" }, { "text": "Contact or sign-up page" }] },
+        { "text": "Define the content hierarchy", "note": "What must be seen first on each page" },
+        { "text": "Plan empty, loading and error states" },
+        { "text": "Design system", "type": "heading" },
+        {
+          "text": "Set up color tokens",
+          "children": [
+            { "text": "Primary, secondary and accent colors" },
+            { "text": "Text, background and border colors" },
+            { "text": "Success, warning and error colors" }
+          ]
+        },
+        { "text": "Choose the type scale", "note": "Max 2 font families, 5-7 sizes", "children": [{ "text": "Set line heights for body and headings" }] },
+        { "text": "Define the spacing scale", "note": "e.g. 4, 8, 12, 16, 24, 32, 48" },
+        { "text": "Pick a grid and breakpoints" },
+        { "text": "Choose one icon style", "note": "Same stroke width and corner style" }
+      ]
+    },
+    {
+      "title": "Visual and interaction",
+      "items": [
+        { "text": "Layout", "type": "heading" },
+        { "text": "Align everything to the grid" },
+        { "text": "Keep spacing consistent between sections" },
+        { "text": "Check visual hierarchy on each page", "note": "Squint test: the most important thing stands out" },
+        { "text": "Limit line length to 60-80 characters" },
+        { "text": "Components", "type": "heading" },
+        {
+          "text": "Design all button states",
+          "children": [
+            { "text": "Default, hover, active" },
+            { "text": "Focus (visible outline)" },
+            { "text": "Disabled and loading" }
+          ]
+        },
+        { "text": "Design form fields", "children": [{ "text": "Labels above fields, not only placeholders" }, { "text": "Error messages next to the field" }, { "text": "Required and optional fields marked" }] },
+        { "text": "Design cards, modals and toasts" },
+        { "text": "Make links look different from plain text" },
+        { "text": "Accessibility", "type": "heading" },
+        {
+          "text": "Check color contrast",
+          "note": "WCAG AA: 4.5:1 for body text, 3:1 for large text and UI parts",
+          "children": [{ "text": "Text on images and colored backgrounds" }, { "text": "Placeholder and disabled text" }]
+        },
+        { "text": "Do not use color alone to show meaning", "note": "Add an icon or text too" },
+        { "text": "Make touch targets at least 44 x 44 px" },
+        { "text": "Write alt text for meaningful images" },
+        { "text": "Check keyboard navigation order", "children": [{ "text": "Every control reachable with Tab" }, { "text": "Focus is always visible" }, { "text": "Esc closes dialogs" }] },
+        { "text": "Respect reduced motion settings" },
+        { "text": "Motion", "type": "heading" },
+        { "text": "Keep transitions short", "note": "150-300 ms for most UI changes" },
+        { "text": "Use one easing curve across the product" }
+      ]
+    },
+    {
+      "title": "Responsive, content and handoff",
+      "items": [
+        { "text": "Responsive", "type": "heading" },
+        {
+          "text": "Test on every breakpoint",
+          "children": [
+            { "text": "Phone (360-430 px)" },
+            { "text": "Tablet (768-1024 px)" },
+            { "text": "Laptop (1280-1440 px)" },
+            { "text": "Large monitor (1920 px and up)" }
+          ]
+        },
+        { "text": "No horizontal scroll on phones" },
+        { "text": "Navigation works on small screens", "note": "Menu button or bottom bar" },
+        { "text": "Images scale and crop well" },
+        { "text": "Content", "type": "heading" },
+        { "text": "Replace all placeholder text" },
+        { "text": "Check spelling and grammar" },
+        { "text": "Use the same words for the same things", "note": "e.g. always 'Sign in', never mix with 'Log in'" },
+        { "text": "Write helpful error and empty-state messages" },
+        { "text": "Compress images", "note": "WebP or AVIF, under 200 KB where possible" },
+        { "text": "Handoff", "type": "heading" },
+        {
+          "text": "Prepare the design file",
+          "children": [
+            { "text": "Name layers and components clearly" },
+            { "text": "Remove unused styles and frames" },
+            { "text": "Mark final screens as ready" }
+          ]
+        },
+        { "text": "Export assets", "children": [{ "text": "SVG icons and logo" }, { "text": "Images at 1x and 2x" }, { "text": "Favicon and social share image" }] },
+        { "text": "Document spacing, colors and fonts for developers" },
+        { "text": "Write notes for interactions and edge cases" },
+        { "text": "Final review", "type": "heading" },
+        { "text": "Walk through the main user task end to end" },
+        { "text": "Get sign-off from the stakeholder" },
+        { "text": "Schedule a design QA after the build", "note": "Compare the live site with the design" }
+      ]
+    }
+  ]
+}

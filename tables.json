@@ -1,0 +1,554 @@
+{
+  "version": 2,
+  "title": "Building site safety and closeout",
+  "description": "Weekly site inspection, closeout tracker and supervisor assessment for the Riverside Library extension.",
+  "settings": {
+    "checkShape": "square",
+    "doneStyle": "strike",
+    "exportTicks": "show"
+  },
+  "page": {
+    "size": "A4",
+    "orientation": "landscape",
+    "margins": "normal"
+  },
+  "header": {
+    "left": [
+      "Riverside Library extension"
+    ],
+    "center": [
+      {
+        "type": "title"
+      }
+    ],
+    "right": [
+      {
+        "type": "date"
+      }
+    ]
+  },
+  "footer": {
+    "left": [
+      "Job RL-2027-014"
+    ],
+    "center": [
+      {
+        "type": "pageNumber"
+      }
+    ],
+    "right": [
+      {
+        "type": "field",
+        "label": "Checked by"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "type": "title",
+      "showDescription": true
+    },
+    {
+      "type": "text",
+      "style": "banner",
+      "color": "azure",
+      "text": "Walk the whole site before filling this in. Mark every item Yes, No or N/A. Anything marked No needs an action, an owner and a due date."
+    },
+    {
+      "type": "fields",
+      "perRow": 4,
+      "fields": [
+        {
+          "label": "Inspector",
+          "value": "Sam Ortiz"
+        },
+        {
+          "label": "Site",
+          "value": "Riverside Library"
+        },
+        {
+          "label": "Job no",
+          "value": "RL-2027-014"
+        },
+        {
+          "label": "Date",
+          "value": "2027-01-11"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "style": "heading",
+      "text": "Part A: Site inspection"
+    },
+    {
+      "id": "inspection",
+      "type": "checklist",
+      "numbering": "1a",
+      "columns": [
+        {
+          "id": "item",
+          "kind": "text",
+          "label": "Item or condition",
+          "main": true,
+          "width": 34
+        },
+        {
+          "id": "result",
+          "kind": "choice",
+          "label": "Result",
+          "options": [
+            "Yes",
+            "No",
+            "N/A"
+          ],
+          "style": "boxes"
+        },
+        {
+          "id": "priority",
+          "kind": "priority",
+          "label": "Priority"
+        },
+        {
+          "id": "action",
+          "kind": "text",
+          "label": "Action needed"
+        },
+        {
+          "id": "owner",
+          "kind": "person",
+          "label": "Owner"
+        },
+        {
+          "id": "due",
+          "kind": "date",
+          "label": "Due"
+        }
+      ],
+      "rows": [
+        {
+          "kind": "section",
+          "text": "Site access and induction",
+          "color": "lilac"
+        },
+        {
+          "text": "All workers signed in and inducted today?",
+          "values": {
+            "result": "Yes"
+          }
+        },
+        {
+          "text": "Visitor log at the gate is up to date?",
+          "values": {
+            "result": "Yes"
+          }
+        },
+        {
+          "text": "Site fencing secure along the full boundary?",
+          "values": {
+            "result": "No",
+            "priority": "High",
+            "action": "Repair 3 m gap by the north gate",
+            "owner": "Priya N.",
+            "due": "2027-01-12"
+          },
+          "color": "coral",
+          "note": "Gap found behind the skip bins. Temporary barrier put in place."
+        },
+        {
+          "text": "Safety signs readable at every entrance?",
+          "values": {
+            "result": "Yes"
+          }
+        },
+        {
+          "kind": "section",
+          "text": "Working at height",
+          "color": "lemon"
+        },
+        {
+          "text": "Scaffold inspected and tagged in the last 7 days?",
+          "values": {
+            "result": "Yes"
+          },
+          "children": [
+            {
+              "text": "Tag shows inspector name and date",
+              "values": {
+                "result": "Yes"
+              }
+            },
+            {
+              "text": "Toe boards and guard rails fitted on all lifts",
+              "values": {
+                "result": "Yes"
+              }
+            }
+          ]
+        },
+        {
+          "text": "Ladders tied off and extending 1 m above landing?",
+          "values": {
+            "result": "No",
+            "priority": "Medium",
+            "action": "Tie off ladder at east stair core",
+            "owner": "Leo M.",
+            "due": "2027-01-13"
+          },
+          "color": "blush"
+        },
+        {
+          "text": "Harness and lanyard checks recorded?"
+        },
+        {
+          "kind": "section",
+          "text": "Electrical and plant",
+          "color": "mint"
+        },
+        {
+          "text": "Portable tools tested and in date?",
+          "values": {
+            "result": "Yes"
+          }
+        },
+        {
+          "text": "Temporary power boards have RCD protection?",
+          "values": {
+            "result": "Yes"
+          }
+        },
+        {
+          "text": "Excavator operator holds a current licence?",
+          "values": {
+            "result": "N/A"
+          },
+          "note": "No excavator on site this week."
+        },
+        {
+          "kind": "note",
+          "text": "Next full electrical audit is booked for 25 January."
+        },
+        {
+          "kind": "section",
+          "text": "Housekeeping and first aid",
+          "color": "azure"
+        },
+        {
+          "text": "Walkways clear of materials and cables?"
+        },
+        {
+          "text": "First aid kit stocked and checked this month?"
+        },
+        {
+          "text": "Fire extinguishers in place and tagged?"
+        }
+      ]
+    },
+    {
+      "type": "pageBreak"
+    },
+    {
+      "type": "text",
+      "style": "heading",
+      "text": "Part B: Closeout tracker"
+    },
+    {
+      "type": "text",
+      "style": "banner",
+      "color": "mint",
+      "text": "Update the status every Friday. A task counts as finished when its status is Signed off."
+    },
+    {
+      "id": "closeout",
+      "type": "checklist",
+      "numbering": "1.1",
+      "columns": [
+        {
+          "id": "task",
+          "kind": "text",
+          "label": "Closeout task",
+          "main": true,
+          "width": 32
+        },
+        {
+          "id": "status",
+          "kind": "status",
+          "label": "Status",
+          "options": [
+            "Not started",
+            "In progress",
+            "Waiting on others",
+            "Signed off"
+          ]
+        },
+        {
+          "id": "prio",
+          "kind": "priority",
+          "label": "Priority",
+          "options": [
+            "Critical",
+            "High",
+            "Normal",
+            "Low"
+          ]
+        },
+        {
+          "id": "lead",
+          "kind": "person",
+          "label": "Lead"
+        },
+        {
+          "id": "date",
+          "kind": "date",
+          "label": "Target date"
+        },
+        {
+          "id": "cost",
+          "kind": "number",
+          "label": "Cost ($)"
+        },
+        {
+          "id": "internal",
+          "kind": "text",
+          "label": "Internal note",
+          "hiddenInPdf": true
+        }
+      ],
+      "rows": [
+        {
+          "kind": "section",
+          "text": "Documents",
+          "color": "lilac"
+        },
+        {
+          "text": "As-built drawings issued",
+          "values": {
+            "status": "Signed off",
+            "prio": "High",
+            "lead": "Dana K.",
+            "date": "2027-01-08",
+            "cost": 0
+          }
+        },
+        {
+          "text": "Operation and maintenance manuals",
+          "values": {
+            "status": "In progress",
+            "prio": "High",
+            "lead": "Dana K.",
+            "date": "2027-01-22"
+          }
+        },
+        {
+          "text": "Warranties collected from subcontractors",
+          "values": {
+            "status": "Waiting on others",
+            "prio": "Normal",
+            "lead": "Omar F.",
+            "date": "2027-01-29",
+            "internal": "Roofer has not replied twice"
+          },
+          "color": "lemon",
+          "children": [
+            {
+              "text": "Roofing warranty",
+              "values": {
+                "status": "Waiting on others",
+                "lead": "Omar F."
+              }
+            },
+            {
+              "text": "HVAC warranty",
+              "values": {
+                "status": "Signed off",
+                "lead": "Omar F."
+              }
+            },
+            {
+              "text": "Glazing warranty",
+              "values": {
+                "status": "Not started",
+                "lead": "Omar F."
+              }
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "text": "Inspections and certificates",
+          "color": "azure"
+        },
+        {
+          "text": "Fire system certificate",
+          "values": {
+            "status": "Signed off",
+            "prio": "Critical",
+            "lead": "Priya N.",
+            "date": "2027-01-06",
+            "cost": 1450
+          }
+        },
+        {
+          "text": "Building occupancy permit",
+          "values": {
+            "status": "Not started",
+            "prio": "Critical",
+            "lead": "Sam Ortiz",
+            "date": "2027-02-05",
+            "cost": 820
+          },
+          "color": "coral",
+          "note": "Needs the fire certificate and final electrical sign-off first."
+        },
+        {
+          "text": "Final electrical sign-off",
+          "values": {
+            "status": "In progress",
+            "prio": "Critical",
+            "lead": "Leo M.",
+            "date": "2027-01-26"
+          }
+        },
+        {
+          "kind": "section",
+          "text": "Handover",
+          "color": "mint"
+        },
+        {
+          "text": "Defects walk with the client",
+          "values": {
+            "status": "Not started",
+            "prio": "High",
+            "lead": "Sam Ortiz",
+            "date": "2027-02-02"
+          }
+        },
+        {
+          "text": "Keys and access cards handed over",
+          "values": {
+            "status": "Not started",
+            "prio": "Normal",
+            "lead": "Dana K.",
+            "date": "2027-02-09"
+          }
+        },
+        {
+          "text": "Site cleaned and fencing removed",
+          "values": {
+            "status": "Not started",
+            "prio": "Low",
+            "lead": "Priya N.",
+            "date": "2027-02-12",
+            "cost": 2300
+          }
+        }
+      ]
+    },
+    {
+      "type": "pageBreak"
+    },
+    {
+      "type": "text",
+      "style": "heading",
+      "text": "Part C: Supervisor assessment"
+    },
+    {
+      "type": "text",
+      "style": "plain",
+      "text": "Rate each area from 1 (poor) to 5 (excellent). Add a comment for any score of 2 or lower."
+    },
+    {
+      "id": "assessment",
+      "type": "checklist",
+      "numbering": "1",
+      "columns": [
+        {
+          "id": "area",
+          "kind": "text",
+          "label": "Area",
+          "main": true,
+          "width": 30
+        },
+        {
+          "id": "score",
+          "kind": "choice",
+          "label": "Score",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "style": "circles"
+        },
+        {
+          "id": "comment",
+          "kind": "text",
+          "label": "Comment"
+        },
+        {
+          "id": "reviewed",
+          "kind": "check",
+          "label": "Reviewed"
+        }
+      ],
+      "rows": [
+        {
+          "kind": "section",
+          "text": "Team",
+          "color": "blush"
+        },
+        {
+          "text": "Toolbox talks held every morning",
+          "values": {
+            "score": "4",
+            "reviewed": true
+          }
+        },
+        {
+          "text": "Subcontractors follow site rules",
+          "values": {
+            "score": "2",
+            "comment": "Two hard hat warnings this week",
+            "reviewed": true
+          },
+          "color": "coral"
+        },
+        {
+          "text": "Near misses reported the same day",
+          "values": {
+            "score": "5",
+            "reviewed": true
+          }
+        },
+        {
+          "kind": "section",
+          "text": "Programme",
+          "color": "lilac"
+        },
+        {
+          "text": "Works on track against the programme",
+          "values": {
+            "score": "3"
+          }
+        },
+        {
+          "text": "Deliveries booked and on time"
+        },
+        {
+          "kind": "note",
+          "text": "Scores are discussed at the Monday site meeting."
+        }
+      ]
+    },
+    {
+      "type": "signature",
+      "labels": [
+        "Inspector signature",
+        "Site manager signature",
+        "Date"
+      ]
+    }
+  ]
+}
